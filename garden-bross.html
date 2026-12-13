@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden Bros Mini 🍄</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+* { box-sizing: border-box; user-select: none; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(180deg, #b8dec6 0%, #e9f2e4 65%, #d6e5cb 100%);
+  color: #2f4234;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.wrap {
+  width: min(800px, 100%);
+  background: #fffdf7;
+  border-radius: 24px;
+  box-shadow: 0 20px 55px rgba(29, 52, 36, 0.18);
+  overflow: hidden;
+  border: 2px solid #dce7d5;
+}
+
+.top-bar {
+  background: #e5efe0;
+  padding: 13px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font: 800 21px 'Playfair Display', serif;
+  color: #456144;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sound-btn, .back-link {
+  text-decoration: none;
+  background: #ffffff;
+  color: #3f5740;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #c9d8c2;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sound-btn:hover, .back-link:hover {
+  background: #f3f8f0;
+}
+
+.player-picker {
+  padding: 14px 20px 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.char-btn {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2px solid #dce6d6;
+  background: #f9fbf7;
+  cursor: pointer;
+  font-family: inherit;
+  color: #35493a;
+  transition: 0.2s;
+  text-align: left;
+}
+
+.char-btn:hover {
+  transform: translateY(-2px);
+}
+
+.char-btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.char-btn-sub {
+  font-size: 11px;
+  color: #5d725e;
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.char-btn.active[data-char="ima"] {
+  background: linear-gradient(135deg, #dcf0ff 0%, #eff8ff 100%);
+  border-color: #4ea2e8;
+  box-shadow: 0 8px 20px rgba(78, 162, 232, 0.22);
+}
+
+.char-btn.active[data-char="nci"] {
+  background: linear-gradient(135deg, #ffe0ed 0%, #fff3f8 100%);
+  border-color: #e26ea1;
+  box-shadow: 0 8px 20px rgba(226, 110, 161, 0.22);
+}
+
+.char-btn.active[data-char="paw"] {
+  background: linear-gradient(135deg, #ffe7c8 0%, #fff6ea 100%);
+  border-color: #ea8226;
+  box-shadow: 0 8px 20px rgba(234, 130, 38, 0.22);
+}
+
+.profile-card {
+  margin: 6px 20px 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1.5px solid #d5e2ce;
+  background: #f7faf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  transition: 0.25s;
+}
+
+.profile-card[data-char="ima"] {
+  background: linear-gradient(120deg, #e7f4ff 0%, #f7fbff 100%);
+  border-color: #9ecdf5;
+}
+
+.profile-card[data-char="nci"] {
+  background: linear-gradient(120deg, #ffebf3 0%, #fff8fb 100%);
+  border-color: #f3adc9;
+}
+
+.profile-card[data-char="paw"] {
+  background: linear-gradient(120deg, #ffeed9 0%, #fffaf3 100%);
+  border-color: #f4be84;
+}
+
+.profile-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.avatar-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font: 800 17px 'Playfair Display', serif;
+  color: #27392b;
+  margin: 0;
+}
+
+.profile-dob {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4f6751;
+  margin-top: 2px;
+}
+
+.profile-power {
+  font-size: 12.5px;
+  color: #36493a;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.power-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #2f4234;
+}
+
+.hud {
+  margin: 0 20px 12px;
+  background: #edf3e8;
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stage-box {
+  position: relative;
+  margin: 0 20px 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #c7d7bf;
+  background: #cbe8f6;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 340px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 253, 247, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay h2 {
+  margin: 0 0 8px;
+  font: 800 24px 'Playfair Display', serif;
+  color: #456144;
+}
+
+.overlay p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  max-width: 450px;
+  line-height: 1.55;
+}
+
+.btn {
+  background: #6f8d6b;
+  color: #fff;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #5b7757;
+}
+
+.touch-controls {
+  display: none;
+  padding: 0 20px 14px;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.move-group {
+  display: flex;
+  gap: 10px;
+}
+
+.pad-btn {
+  background: #e6efe0;
+  border: 1px solid #bfd0b6;
+  color: #2f4234;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 11px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pad-btn:active {
+  background: #cde0c2;
+  transform: scale(0.96);
+}
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  color: #627663;
+  padding: 0 20px 16px;
+}
+
+@media (max-width: 680px) {
+  .player-picker { grid-template-columns: 1fr; }
+  canvas { height: 280px; }
+  .touch-controls { display: flex; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top-bar">
+    <h1>🍄 Garden Bros Mini</h1>
+    <div class="top-actions">
+      <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊 Suara: ON</button>
+      <a class="back-link" href="index.html">← Kembali ke Little Garden</a>
+    </div>
+  </div>
+
+  <!-- PILIH PLAYER -->
+  <div class="player-picker">
+    <button class="char-btn active" data-char="ima" onclick="selectPlayer('ima')">
+      <div class="char-btn-top"><span>Ima</span><span>💧</span></div>
+      <div class="char-btn-sub">19 Agt 2007 • Tidal Surge</div>
+    </button>
+    <button class="char-btn" data-char="nci" onclick="selectPlayer('nci')">
+      <div class="char-btn-top"><span>Nci</span><span>🌸</span></div>
+      <div class="char-btn-sub">03 Agt 2008 • Petal Shield</div>
+    </button>
+    <button class="char-btn" data-char="paw" onclick="selectPlayer('paw')">
+      <div class="char-btn-top"><span>Paw</span><span>🔥</span></div>
+      <div class="char-btn-sub">13 Nov 2007 • Ember Blast</div>
+    </button>
+  </div>
+
+  <!-- PROFIL KARAKTER AKTIF -->
+  <div class="profile-card" id="profileCard" data-char="ima">
+    <div class="profile-main">
+      <div class="avatar-badge" id="profileEmoji">💧</div>
+      <div>
+        <h2 class="profile-name" id="profileName">Ima — Sovereign of Tides</h2>
+        <div class="profile-dob" id="profileDob">🎂 Lahir: 19 Agustus 2007</div>
+        <div class="profile-power" id="profileDesc">
+          Lompatan gesit & magnetik terhadap bintang/bunga; tekan <b>E / Shift</b> untuk <b>Tidal Dash</b> menerobos ke depan!
+        </div>
+      </div>
+    </div>
+    <span class="power-tag" id="profileTag">⚡ Skill: Tidal Dash (E)</span>
+  </div>
+
+  <!-- STATISTIK & BEST SCORE PER PLAYER -->
+  <div class="hud">
+    <div>Player: <b id="hudPlayer">💧 Ima</b></div>
+    <div>Map: <b id="hudMap">🍃 Angin (Lv.1)</b></div>
+    <div>Skor: <b id="hudScore">0</b></div>
+    <div>Nyawa: <b id="hudLives">❤️❤️❤️</b></div>
+    <div>Best <span id="hudBestName">Ima</span>: <b id="hudBest">0</b></div>
+  </div>
+
+  <!-- ARENA GAME ALA MARIO BROS -->
+  <div class="stage-box">
+    <canvas id="gameCanvas" width="760" height="340"></canvas>
+
+    <div class="overlay" id="overlay">
+      <h2 id="overlayTitle">Siap Beraksi? 🍄</h2>
+      <p id="overlayDesc">
+        Setiap naik level, map & efek alamnya berubah (<b>Angin 🍃</b> → <b>Salju ❄️</b> → <b>Api 🔥</b> → <b>Air 💧</b>)! Pilih karaktermu dan capai bendera <b>🏁</b>.
+      </p>
+      <button class="btn" onclick="startGame()">Mulai Petualangan</button>
+    </div>
+  </div>
+
+  <!-- TOMBOL SENTUH UNTUK HP -->
+  <div class="touch-controls">
+    <div class="move-group">
+      <button class="pad-btn" id="btnLeft">◀</button>
+      <button class="pad-btn" id="btnRight">▶</button>
+    </div>
+    <div class="move-group">
+      <button class="pad-btn" id="btnSkill">⚡ SKILL</button>
+      <button class="pad-btn" id="btnJump">LOMPAT ▲</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    Gerak: <b>A / D</b> atau <b>◀ / ▶</b> • Lompat: <b>W / ↑ / Spasi</b> • Kekuatan Spesial: <b>E / Shift</b>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+/* ================= WEB AUDIO SFX (TANPA DOWNLOAD FILE) ================= */
+let audioCtx = null;
+let soundEnabled = true;
+
+function ensureAudio() {
+  if (!soundEnabled) return null;
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioCtx = new AudioContextClass();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundBtn');
+  btn.textContent = soundEnabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+  if (soundEnabled) {
+    ensureAudio();
+    playTone(520, 0.08, 'sine', 0.08);
+  }
+}
+
+function playTone(freq, duration, type = 'sine', gainVal = 0.1, slideTo = null) {
+  const actx = ensureAudio();
+  if (!actx) return;
+
+  const now = actx.currentTime;
+  const osc = actx.createOscillator();
+  const gain = actx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  if (slideTo) {
+    osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+  }
+
+  gain.gain.setValueAtTime(gainVal, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(actx.destination);
+
+  osc.start(now);
+  osc.stop(now + duration);
+}
+
+const sfx = {
+  jump() { playTone(320, 0.14, 'triangle', 0.11, 640); },
+  coin() {
+    playTone(780, 0.07, 'sine', 0.09);
+    setTimeout(() => playTone(1040, 0.11, 'sine', 0.09), 65);
+  },
+  dash() { playTone(260, 0.18, 'sawtooth', 0.07, 520); },
+  shield() { playTone(440, 0.16, 'sine', 0.09, 660); },
+  fire() { playTone(520, 0.14, 'sawtooth', 0.08, 170); },
+  stomp() { playTone(220, 0.12, 'square', 0.08, 110); },
+  hurt() { playTone(190, 0.24, 'sawtooth', 0.11, 85); },
+  levelUp() {
+    [523, 659, 784, 1046].forEach((n, idx) => {
+      setTimeout(() => playTone(n, 0.13, 'triangle', 0.1), idx * 80);
+    });
+  },
+  gameOver() {
+    [392, 349, 311, 261].forEach((n, idx) => {
+      setTimeout(() => playTone(n, 0.18, 'sawtooth', 0.09), idx * 110);
+    });
+  }
+};
+
+/* ================= DATA KARAKTER & MAP ELEMEN ================= */
+const PLAYERS = {
+  ima: {
+    name: 'Ima',
+    title: 'Ima — Sovereign of Tides',
+    dob: '19 Agustus 2007',
+    emoji: '💧',
+    tag: '⚡ Skill: Tidal Dash (E)',
+    desc: 'Lompatan gesit & magnetik terhadap bintang/bunga; tekan <b>E / Shift</b> untuk <b>Tidal Dash</b> menerobos ke depan!',
+    speed: 4.5,
+    jumpForce: -11.6,
+    magnetRadius: 46,
+    cooldownMax: 110
+  },
+  nci: {
+    name: 'Nci',
+    title: 'Nci — Empress of Blossoms',
+    dob: '3 Agustus 2008',
+    emoji: '🌸',
+    tag: '🛡️ Skill: Petal Shield (E)',
+    desc: 'Lompatan paling tinggi & punya <b>Petal Shield</b> yang menahan serangan musuh; tekan <b>E / Shift</b> untuk memulihkan tameng bunga!',
+    speed: 4.3,
+    jumpForce: -12.6,
+    magnetRadius: 24,
+    cooldownMax: 240
+  },
+  paw: {
+    name: 'Paw',
+    title: 'Paw — Warden of Inferno',
+    dob: '13 November 2007',
+    emoji: '🔥',
+    tag: '🔥 Skill: Ember Blast (E)',
+    desc: 'Lari paling cepat & bisa menembakkan bola api <b>🔥</b> ke arah musuh <b>🐛</b> pakai tombol <b>E / Shift</b>!',
+    speed: 5.2,
+    jumpForce: -11.5,
+    magnetRadius: 22,
+    cooldownMax: 55
+  }
+};
+
+const MAP_THEMES = [
+  {
+    id: 'wind',
+    label: '🍃 Angin',
+    skyTop: '#cbe9dc',
+    skyBottom: '#f2f9f3',
+    groundTop: '#7eb074',
+    groundBody: '#6e5641',
+    platBody: '#b68959',
+    platTop: '#85b273'
+  },
+  {
+    id: 'snow',
+    label: '❄️ Salju',
+    skyTop: '#c8e1f5',
+    skyBottom: '#f4f9fd',
+    groundTop: '#dcebf7',
+    groundBody: '#5d7387',
+    platBody: '#8aa7bf',
+    platTop: '#edf6fc'
+  },
+  {
+    id: 'fire',
+    label: '🔥 Api',
+    skyTop: '#ffcaa3',
+    skyBottom: '#fff0e3',
+    groundTop: '#d96b38',
+    groundBody: '#4d3228',
+    platBody: '#7a4532',
+    platTop: '#eb7d3c'
+  },
+  {
+    id: 'water',
+    label: '💧 Air',
+    skyTop: '#b3def7',
+    skyBottom: '#e7f6fd',
+    groundTop: '#4aa3c7',
+    groundBody: '#355c70',
+    platBody: '#689db8',
+    platTop: '#7ec8e3'
+  }
+];
+
+let currentChar = 'ima';
+let running = false;
+let score = 0;
+let level = 1;
+let lives = 3;
+let cameraX = 0;
+let skillCooldown = 0;
+let dashTimer = 0;
+let hasPetalShield = true;
+
+const WORLD_WIDTH = 2150;
+const GROUND_Y = 285;
+
+const player = {
+  x: 60,
+  y: GROUND_Y - 34,
+  w: 32,
+  h: 34,
+  vx: 0,
+  vy: 0,
+  facing: 1,
+  onGround: false
+};
+
+const keys = { left: false, right: false, jump: false };
+
+let platforms = [];
+let coins = [];
+let enemies = [];
+let fireballs = [];
+let ambientParticles = [];
+let flag = { x: WORLD_WIDTH - 110, y: GROUND_Y - 76, w: 36, h: 76 };
+
+function getActiveMap() {
+  return MAP_THEMES[(level - 1) % MAP_THEMES.length];
+}
+
+function initAmbientParticles() {
+  const theme = getActiveMap();
+  ambientParticles = [];
+  for (let i = 0; i < 34; i++) {
+    ambientParticles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * GROUND_Y,
+      size: 2 + Math.random() * 4,
+      speedX: theme.id === 'wind' ? 2.6 + Math.random() * 2.2 : (Math.random() - 0.5) * 1.1,
+      speedY: theme.id === 'fire' ? -(1.2 + Math.random() * 1.8) : (0.9 + Math.random() * 1.5),
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function getBestKey(charId) {
+  return `gardenBrosBest_${charId}`;
+}
+
+function getBestScore(charId) {
+  return Number(localStorage.getItem(getBestKey(charId)) || 0);
+}
+
+function saveBestScore(charId, val) {
+  if (val > getBestScore(charId)) {
+    localStorage.setItem(getBestKey(charId), String(val));
+  }
+}
+
+function renderProfileCard() {
+  const info = PLAYERS[currentChar];
+  const card = document.getElementById('profileCard');
+  card.setAttribute('data-char', currentChar);
+  document.getElementById('profileEmoji').textContent = info.emoji;
+  document.getElementById('profileName').textContent = info.title;
+  document.getElementById('profileDob').textContent = `🎂 Lahir: ${info.dob}`;
+  document.getElementById('profileDesc').innerHTML = info.desc;
+  document.getElementById('profileTag').textContent = info.tag;
+}
+
+function updateHud() {
+  const info = PLAYERS[currentChar];
+  const theme = getActiveMap();
+  document.getElementById('hudPlayer').textContent = `${info.emoji} ${info.name}`;
+  document.getElementById('hudMap').textContent = `${theme.label} (Lv.${level})`;
+  document.getElementById('hudScore').textContent = score;
+  const shieldIcon = (currentChar === 'nci' && hasPetalShield) ? ' 🛡️' : '';
+  document.getElementById('hudLives').textContent = ('❤️'.repeat(Math.max(0, lives)) || '💔') + shieldIcon;
+  document.getElementById('hudBestName').textContent = info.name;
+  document.getElementById('hudBest').textContent = getBestScore(currentChar);
+}
+
+function selectPlayer(charId) {
+  currentChar = charId;
+  hasPetalShield = (charId === 'nci');
+  skillCooldown = 0;
+  dashTimer = 0;
+  document.querySelectorAll('.char-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.char === charId);
+  });
+  renderProfileCard();
+  updateHud();
+  if (!running) drawScene();
+}
+
+function useCharacterSkill() {
+  if (!running || skillCooldown > 0) return;
+  const info = PLAYERS[currentChar];
+  skillCooldown = info.cooldownMax;
+
+  if (currentChar === 'ima') {
+    dashTimer = 14;
+    player.vx = player.facing * 10.5;
+    player.vy = -2.5;
+    sfx.dash();
+  } else if (currentChar === 'nci') {
+    hasPetalShield = true;
+    updateHud();
+    sfx.shield();
+  } else if (currentChar === 'paw') {
+    fireballs.push({
+      x: player.x + (player.facing > 0 ? player.w + 4 : -14),
+      y: player.y + player.h / 2,
+      vx: player.facing * 8.5,
+      r: 10
+    });
+    sfx.fire();
+  }
+}
+
+function buildLevel(lvl) {
+  cameraX = 0;
+  player.x = 60;
+  player.y = GROUND_Y - player.h;
+  player.vx = 0;
+  player.vy = 0;
+  player.facing = 1;
+  player.onGround = false;
+  fireballs = [];
+  dashTimer = 0;
+  hasPetalShield = (currentChar === 'nci');
+  initAmbientParticles();
+
+  platforms = [
+    { x: 0, y: GROUND_Y, w: WORLD_WIDTH, h: 60 },
+    { x: 220, y: 225, w: 120, h: 18 },
+    { x: 410, y: 175, w: 130, h: 18 },
+    { x: 620, y: 220, w: 140, h: 18 },
+    { x: 850, y: 165, w: 130, h: 18 },
+    { x: 1060, y: 210, w: 150, h: 18 },
+    { x: 1300, y: 155, w: 135, h: 18 },
+    { x: 1520, y: 205, w: 150, h: 18 },
+    { x: 1740, y: 160, w: 120, h: 18 }
+  ];
+
+  const coinPositions = [
+    [255, 190], [295, 190],
+    [445, 140], [485, 140],
+    [665, 185], [705, 185],
+    [885, 130], [925, 130],
+    [1110, 175], [1150, 175],
+    [1340, 120], [1380, 120],
+    [1570, 170], [1610, 170],
+    [1780, 125]
+  ];
+
+  coins = coinPositions.map(([cx, cy], idx) => ({
+    x: cx,
+    y: cy,
+    r: 13,
+    emoji: idx % 3 === 0 ? '🌼' : '⭐',
+    collected: false
+  }));
+
+  const speedBoost = 1 + (lvl - 1) * 0.25;
+  enemies = [
+    { x: 350, y: GROUND_Y - 26, w: 28, h: 26, vx: 1.5 * speedBoost, minX: 210, maxX: 560, alive: true },
+    { x: 760, y: GROUND_Y - 26, w: 28, h: 26, vx: 1.8 * speedBoost, minX: 610, maxX: 990, alive: true },
+    { x: 1220, y: GROUND_Y - 26, w: 28, h: 26, vx: 2.0 * speedBoost, minX: 1050, maxX: 1450, alive: true },
+    { x: 1660, y: GROUND_Y - 26, w: 28, h: 26, vx: 2.2 * speedBoost, minX: 1510, maxX: 1920, alive: true }
+  ];
+}
+
+function startGame() {
+  ensureAudio();
+  score = 0;
+  level = 1;
+  lives = 3;
+  skillCooldown = 0;
+  buildLevel(level);
+  updateHud();
+  document.getElementById('overlay').style.display = 'none';
+  running = true;
+  requestAnimationFrame(loop);
+}
+
+function showEndOverlay(title, desc) {
+  running = false;
+  saveBestScore(currentChar, score);
+  updateHud();
+  document.getElementById('overlayTitle').textContent = title;
+  document.getElementById('overlayDesc').innerHTML = desc;
+  document.getElementById('overlay').style.display = 'flex';
+}
+
+function rectsOverlap(a, b) {
+  return (
+    a.x < b.x + b.w &&
+    a.x + a.w > b.x &&
+    a.y < b.y + b.h &&
+    a.y + a.h > b.y
+  );
+}
+
+function updateParticles() {
+  const theme = getActiveMap();
+  for (const pt of ambientParticles) {
+    pt.phase += 0.05;
+    if (theme.id === 'wind') {
+      pt.x += pt.speedX;
+      pt.y += Math.sin(pt.phase) * 0.8;
+      if (pt.x > canvas.width + 20) pt.x = -20;
+      if (pt.y < 10) pt.y = GROUND_Y - 15;
+      if (pt.y > GROUND_Y - 10) pt.y = 15;
+    } else if (theme.id === 'snow') {
+      pt.y += pt.speedY;
+      pt.x += Math.sin(pt.phase) * 0.7;
+      if (pt.y > GROUND_Y) {
+        pt.y = -10;
+        pt.x = Math.random() * canvas.width;
+      }
+    } else if (theme.id === 'fire') {
+      pt.y += pt.speedY;
+      pt.x += Math.sin(pt.phase) * 1.1;
+      if (pt.y < -10) {
+        pt.y = GROUND_Y - 6;
+        pt.x = Math.random() * canvas.width;
+      }
+    } else if (theme.id === 'water') {
+      pt.y += pt.speedY * 1.3;
+      pt.x += Math.cos(pt.phase) * 0.5;
+      if (pt.y > GROUND_Y) {
+        pt.y = -10;
+        pt.x = Math.random() * canvas.width;
+      }
+    }
+  }
+}
+
+function update() {
+  const info = PLAYERS[currentChar];
+  if (skillCooldown > 0) skillCooldown--;
+
+  if (dashTimer > 0) {
+    dashTimer--;
+  } else {
+    if (keys.left) {
+      player.vx = -info.speed;
+      player.facing = -1;
+    } else if (keys.right) {
+      player.vx = info.speed;
+      player.facing = 1;
+    } else {
+      player.vx *= 0.75;
+    }
+  }
+
+  if (keys.jump && player.onGround) {
+    player.vy = info.jumpForce;
+    player.onGround = false;
+    sfx.jump();
+  }
+
+  player.vy += (dashTimer > 0 ? 0.15 : 0.55);
+  player.x += player.vx;
+  player.x = Math.max(0, Math.min(WORLD_WIDTH - player.w, player.x));
+
+  const prevBottom = player.y + player.h;
+  player.y += player.vy;
+  player.onGround = false;
+
+  for (const p of platforms) {
+    if (
+      player.x + player.w > p.x + 4 &&
+      player.x < p.x + p.w - 4 &&
+      player.vy >= 0 &&
+      prevBottom <= p.y + 8 &&
+      player.y + player.h >= p.y
+    ) {
+      player.y = p.y - player.h;
+      player.vy = 0;
+      player.onGround = true;
+    }
+  }
+
+  const targetCam = player.x - canvas.width * 0.35;
+  cameraX = Math.max(0, Math.min(WORLD_WIDTH - canvas.width, targetCam));
+
+  for (const c of coins) {
+    if (c.collected) continue;
+    const px = player.x + player.w / 2;
+    const py = player.y + player.h / 2;
+    const dx = px - c.x;
+    const dy = py - c.y;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist < info.magnetRadius + 16 && dist > 1) {
+      c.x += (dx / dist) * 3.5;
+      c.y += (dy / dist) * 3.5;
+    }
+
+    if (dist < c.r + 16) {
+      c.collected = true;
+      score += 25;
+      saveBestScore(currentChar, score);
+      updateHud();
+      sfx.coin();
+    }
+  }
+
+  for (let i = fireballs.length - 1; i >= 0; i--) {
+    const fb = fireballs[i];
+    fb.x += fb.vx;
+    let hit = false;
+
+    for (const e of enemies) {
+      if (!e.alive) continue;
+      if (fb.x + fb.r > e.x && fb.x - fb.r < e.x + e.w && fb.y + fb.r > e.y && fb.y - fb.r < e.y + e.h) {
+        e.alive = false;
+        hit = true;
+        score += 50;
+        saveBestScore(currentChar, score);
+        updateHud();
+        sfx.stomp();
+        break;
+      }
+    }
+
+    if (hit || fb.x < 0 || fb.x > WORLD_WIDTH) {
+      fireballs.splice(i, 1);
+    }
+  }
+
+  for (const e of enemies) {
+    if (!e.alive) continue;
+    e.x += e.vx;
+    if (e.x <= e.minX || e.x + e.w >= e.maxX) {
+      e.vx *= -1;
+    }
+
+    if (rectsOverlap(player, e)) {
+      const stomping = player.vy > 0 && prevBottom <= e.y + 12;
+      if (stomping || dashTimer > 0) {
+        e.alive = false;
+        if (stomping) player.vy = -8.5;
+        score += 50;
+        saveBestScore(currentChar, score);
+        updateHud();
+        sfx.stomp();
+      } else if (currentChar === 'nci' && hasPetalShield) {
+        hasPetalShield = false;
+        e.alive = false;
+        player.vy = -7.5;
+        updateHud();
+        sfx.shield();
+      } else {
+        lives--;
+        saveBestScore(currentChar, score);
+        updateHud();
+        sfx.hurt();
+        if (lives <= 0) {
+          sfx.gameOver();
+          showEndOverlay(
+            'Petualangan Selesai! 🌿',
+            `Player: <b>${info.emoji} ${info.name}</b> • Skor: <b>${score}</b> • Best: <b>${getBestScore(currentChar)}</b>`
+          );
+          return;
+        } else {
+          player.x = Math.max(40, e.x - 95);
+          player.y = GROUND_Y - player.h - 20;
+          player.vy = 0;
+        }
+      }
+    }
+  }
+
+  if (rectsOverlap(player, flag)) {
+    level++;
+    score += 100;
+    saveBestScore(currentChar, score);
+    updateHud();
+    sfx.levelUp();
+    buildLevel(level);
+  }
+
+  updateParticles();
+}
+
+function drawAmbientParticles() {
+  const theme = getActiveMap();
+  ctx.save();
+
+  for (const pt of ambientParticles) {
+    if (theme.id === 'wind') {
+      ctx.strokeStyle = 'rgba(110, 155, 128, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+      ctx.lineTo(pt.x + 14, pt.y + Math.sin(pt.phase) * 3);
+      ctx.stroke();
+    } else if (theme.id === 'snow') {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (theme.id === 'fire') {
+      ctx.fillStyle = 'rgba(255, 115, 36, 0.78)';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.size * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (theme.id === 'water') {
+      ctx.strokeStyle = 'rgba(64, 156, 212, 0.72)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+      ctx.lineTo(pt.x - 2, pt.y + 8);
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawScene() {
+  const info = PLAYERS[currentChar];
+  const theme = getActiveMap();
+
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  skyGrad.addColorStop(0, theme.skyTop);
+  skyGrad.addColorStop(1, theme.skyBottom);
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.translate(-cameraX, 0);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  for (let i = 0; i < 7; i++) {
+    const cx = 150 + i * 310;
+    const cy = 55 + (i % 2) * 25;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+    ctx.arc(cx + 20, cy + 4, 18, 0, Math.PI * 2);
+    ctx.arc(cx - 18, cy + 5, 16, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (const p of platforms) {
+    if (p.y >= GROUND_Y) {
+      ctx.fillStyle = theme.groundTop;
+      ctx.fillRect(p.x, p.y, p.w, 12);
+      ctx.fillStyle = theme.groundBody;
+      ctx.fillRect(p.x, p.y + 12, p.w, p.h - 12);
+    } else {
+      ctx.fillStyle = theme.platBody;
+      ctx.beginPath();
+      ctx.roundRect(p.x, p.y, p.w, p.h, 7);
+      ctx.fill();
+      ctx.fillStyle = theme.platTop;
+      ctx.fillRect(p.x + 2, p.y, p.w - 4, 5);
+    }
+  }
+
+  ctx.font = '22px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (const c of coins) {
+    if (!c.collected) {
+      ctx.fillText(c.emoji, c.x, c.y);
+    }
+  }
+
+  for (const fb of fireballs) {
+    ctx.font = '22px serif';
+    ctx.fillText('🔥', fb.x, fb.y);
+  }
+
+  for (const e of enemies) {
+    if (e.alive) {
+      ctx.font = '26px serif';
+      ctx.fillText('🐛', e.x + e.w / 2, e.y + e.h / 2 + 2);
+    }
+  }
+
+  ctx.fillStyle = '#5c4b3b';
+  ctx.fillRect(flag.x + 6, flag.y, 5, flag.h);
+  ctx.font = '28px serif';
+  ctx.fillText('🏁', flag.x + 20, flag.y + 14);
+
+  const cx = player.x + player.w / 2;
+  const cy = player.y + player.h / 2;
+
+  if (currentChar === 'nci' && hasPetalShield) {
+    ctx.strokeStyle = '#e26ea1';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  if (dashTimer > 0 && currentChar === 'ima') {
+    ctx.strokeStyle = '#3c99e6';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 21, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = 'rgba(0,0,0,0.12)';
+  ctx.beginPath();
+  ctx.ellipse(cx, player.y + player.h + 1, 14, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = '32px serif';
+  ctx.fillText(info.emoji, cx, cy + 2);
+
+  ctx.restore();
+
+  drawAmbientParticles();
+}
+
+function loop() {
+  if (!running) return;
+  update();
+  drawScene();
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('keydown', e => {
+  if (['ArrowLeft', 'KeyA'].includes(e.code)) keys.left = true;
+  if (['ArrowRight', 'KeyD'].includes(e.code)) keys.right = true;
+  if (['ArrowUp', 'KeyW', 'Space'].includes(e.code)) {
+    if (running) e.preventDefault();
+    keys.jump = true;
+  }
+  if (['KeyE', 'ShiftLeft', 'ShiftRight'].includes(e.code)) {
+    useCharacterSkill();
+  }
+});
+
+window.addEventListener('keyup', e => {
+  if (['ArrowLeft', 'KeyA'].includes(e.code)) keys.left = false;
+  if (['ArrowRight', 'KeyD'].includes(e.code)) keys.right = false;
+  if (['ArrowUp', 'KeyW', 'Space'].includes(e.code)) keys.jump = false;
+});
+
+function bindHold(btnId, keyName) {
+  const btn = document.getElementById(btnId);
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); keys[keyName] = true; });
+  btn.addEventListener('pointerup', () => { keys[keyName] = false; });
+  btn.addEventListener('pointerleave', () => { keys[keyName] = false; });
+}
+bindHold('btnLeft', 'left');
+bindHold('btnRight', 'right');
+bindHold('btnJump', 'jump');
+document.getElementById('btnSkill').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  useCharacterSkill();
+});
+
+renderProfileCard();
+buildLevel(1);
+updateHud();
+drawScene();
+</script>
+</body>
+</html>
